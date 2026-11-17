@@ -1,0 +1,8 @@
+# Installed by env/setup_env.sh (torch and gsplat come from their own indexes there).
+# Python 3.10, CUDA 12.4 builds. Driver must support CUDA >= 12.4.
+numpy==1.26.4
+imageio==2.36.1
+tqdm==4.67.1
+pyyaml==6.0.2
+matplotlib==3.9.4
+plyfile==1.1

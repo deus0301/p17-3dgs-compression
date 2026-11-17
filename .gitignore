@@ -1,0 +1,19 @@
+# Large files live outside the repo (WSL: ~/p17/data, ~/p17/outputs)
+data/
+outputs/
+*.ply
+*.pt
+*.npz
+*.zip
+
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+*.egg-info/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
