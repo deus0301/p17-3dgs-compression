@@ -1,0 +1,10 @@
+# CPU-only environment for writing and round-trip testing compression code (no GPU, no gsplat).
+# Same Python (3.14) and package versions as the GPU env, so encoded files load on both machines.
+# Install:  pip install -r env/requirements-cpu.txt
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.15.0+cpu
+numpy==2.5.5
+plyfile==1.1.5
+pyyaml==6.0.3
+tqdm==4.70.1
+matplotlib==3.11.2

@@ -1,0 +1,3 @@
+scene,psnr,ssim,lpips_alex,num_gaussians,size_bytes,size_mb,fps,ms_per_frame,resolution,test_views
+garden,27.309,0.8547,0.1039,1000000,236001478,236.00,131.7,7.59,1297x840,24
+bicycle,25.600,0.7732,0.1850,1000000,236001478,236.00,120.6,8.29,1236x822,25
