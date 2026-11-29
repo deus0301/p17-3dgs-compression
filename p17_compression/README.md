@@ -3,8 +3,10 @@
 Pruning + quantisation for 3DGS checkpoints, written against the interface in
 `p17_compression/base.py`. Everything here runs on CPU.
 
-Status: steps 1-2 done (size analysis, file format, quantisation codec, tests).
-Pruning, codebooks and the sweep come next.
+Status: the size analysis, file format, quantisation codec and tests are done.
+Pruning and fine-tuning run on the GPU in `scripts/finetune.py`, so the `Pruner`
+interface in `base.py` isn't implemented. Codebooks haven't been tried. Final
+results: `results/final/summary.md`.
 
 ## Layout
 
@@ -16,6 +18,7 @@ Pruning, codebooks and the sweep come next.
 | `p17_compression/bitpack.py` | Packs k-bit codes so k bits really cost k bits on disk |
 | `p17_compression/container.py` | The `.p17` file: one zip with a JSON header + compressed blobs |
 | `p17_compression/quant_codec.py` | `QuantCodec`: per-attribute bits, SH degree, range clipping, position outliers |
+| `p17_compression/codec.py` | `decode()` adapter used by `evaluate.py --decoder p17_compression.codec:decode` |
 | `analysis/size_breakdown.py` | Step 1: bytes per attribute, value statistics, figures |
 | `scripts/encode_configs.py` | Encode checkpoints with a list of settings, record real file sizes |
 | `configs/step2_size_check.json` | The first list of settings |

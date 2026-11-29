@@ -9,5 +9,6 @@
   "q8_pos16_posclip_sh1":  {"clip_pct": {"means": 0.1}, "keep_outliers": ["means"], "sh_degree": 1},
   "q8_pos16_posclip_sh0":  {"clip_pct": {"means": 0.1}, "keep_outliers": ["means"], "sh_degree": 0},
   "q8_pos16_clip_shN6":    {"clip_pct": {"means": 0.1, "sh0": 0.1, "shN": 0.1}, "keep_outliers": ["means"], "bits": {"shN": 6}},
-  "q8_pos16_clip_shN4":    {"clip_pct": {"means": 0.1, "sh0": 0.1, "shN": 0.1}, "keep_outliers": ["means"], "bits": {"shN": 4}}
+  "q8_pos16_clip_shN4":    {"clip_pct": {"means": 0.1, "sh0": 0.1, "shN": 0.1}, "keep_outliers": ["means"], "bits": {"shN": 4}},
+  "q8_pos16_posclip_shN4": {"clip_pct": {"means": 0.1}, "keep_outliers": ["means"], "bits": {"shN": 4}}
 }
