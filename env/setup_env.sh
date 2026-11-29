@@ -64,7 +64,7 @@ export CPATH="$CONDA_PREFIX/targets/x86_64-linux/include${CPATH:+:$CPATH}"
 export LIBRARY_PATH="$CONDA_PREFIX/targets/x86_64-linux/lib${LIBRARY_PATH:+:$LIBRARY_PATH}"
 export TORCH_CUDA_ARCH_LIST="8.9"   # RTX 4050 only: much faster build
 export BUILD_EXPERIMENTAL=0         # skip the experimental inference renderer we don't use
-export MAX_JOBS=4                   # keeps compile RAM inside WSL's memory limit
+export MAX_JOBS=1                   # 4 jobs ran out of memory with 7.6 GB of WSL RAM
 pip install --no-cache-dir --no-build-isolation .
 
 # 5. Project dependencies
