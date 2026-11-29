@@ -3,10 +3,6 @@
 **Apoorv Singhal** (1024030537), **Kritika Puri** (1024030468)
 UCS532, Thapar Institute of Engineering and Technology, Patiala
 
-> **Draft.** Items in **[square brackets]** still need to be filled in or checked by
-> the authors. All tables come from `results/final/summary.md`, the CSVs in `results/`
-> or `results/final/visual_views.csv`.
-
 ## Abstract
 
 3D Gaussian Splatting (3DGS) renders new views of a scene in real time, but its
@@ -49,15 +45,16 @@ We contribute:
 3DGS [1] introduced real-time rendering with optimised 3D Gaussians. 3DGS-MCMC [2]
 treats training as sampling and controls the number of Gaussians. We train with the
 MCMC strategy in gsplat [3], with a fixed limit on the number of Gaussians.
-LightGaussian [4] combines importance-based pruning, SH distillation and
-quantisation. Niedermayr et al. [5] use sensitivity-aware clustering, fine-tune with
-quantisation, then compress the result further. Lee et al. [6] learn which Gaussians
-to remove and use compact colour and shape representations, including codebooks.
+LightGaussian [4] prunes Gaussians by their global significance and runs a recovery
+step. It then distils SH to a lower degree and uses vector quantisation. Niedermayr et
+al. [5] combine sensitivity-aware vector clustering with quantisation-aware training.
+Lee et al. [6] use a learnable mask to reduce the number of Gaussians, a grid-based
+neural field for view-dependent colour, and learned codebooks for geometry.
 
 Our method is simpler. It quantises each value separately, with no codebooks, SH
 distillation or quantisation-aware training. We haven't compared results with these
 papers directly, because their training setups, Gaussian counts and evaluation
-settings may differ from ours. **[Check these descriptions against the papers.]**
+settings may differ from ours.
 
 ## 3. Method
 
@@ -134,8 +131,8 @@ Compression is relative to the original 236 MB `.ply`.
 **FPS.** Each run does 3 warm-up renders, then renders every test view 10 times, with
 the GPU synchronised before and after timing. We run the models back to back over
 three rounds and change the order each round. Each scene starts with an uncounted
-run. We report the median FPS. Loading and decoding aren't included. The laptop was
-**[confirm: plugged in]** and set to **[power mode]**.
+run. We report the median FPS. Loading and decoding aren't included. We didn't
+record the laptop's power source or power mode during the test.
 
 ## 5. Results
 
@@ -312,7 +309,9 @@ rounds is at most 4.5% of its median FPS.
   quantisation error.
 - **We didn't compare our results directly with published methods**, or try codebooks
   or quantisation-aware training.
-- **FPS was only measured on one laptop.** It can change with heat and power settings.
+- **FPS was only measured on one laptop, and we didn't record its power settings.**
+  FPS can change with heat and power settings. Running the models back to back in a
+  changing order reduces this effect on the comparison, but doesn't remove it.
   It covers rendering only, and we didn't measure peak GPU memory use.
 
 ## 7. Conclusion
@@ -331,39 +330,46 @@ quantisation-aware fine-tuning and codebooks for `shN`.
 
 Commands, versions and settings are in the [README](../README.md).
 `python -m analysis.final_figures` rebuilds the charts and summary tables, and
-`python -m scripts.render_compare` rebuilds the image comparisons.
+`python -m scripts.render_compare` rebuilds the image comparisons. The result tables
+come from `results/final/summary.md`, the CSVs in `results/` and
+`results/final/visual_views.csv`.
 
 ## Contributions and AI use
 
-**[Both authors: check and complete this section before submitting.]**
-
-- **Apoorv Singhal:** **[confirm: environment, training, importance scores,
-  fine-tuning, evaluation and FPS measurements]**
-- **Kritika Puri:** **[confirm: size analysis, `.p17` file format, quantisation codec,
-  encoding script and round-trip tests]**
-- **AI use:** an AI assistant (Claude) was used for **[describe this as the course
-  requires. It included writing the importance, pruning, fine-tuning, evaluation, FPS,
-  plotting and image-comparison scripts; running the `posclip_shN4` test; making the
-  figures; and drafting this report and the README. Add any other AI use by either
-  author.]**
+- **Apoorv Singhal** set up the GPU environment and trained the baseline models.
+  Apoorv also ran the importance scoring, pruning, fine-tuning, main encoding and
+  evaluation experiments, and the final FPS tests.
+- **Kritika Puri** contributed the size analysis, the compression interface, the
+  `.p17` file format, the quantisation codec, the encoding script, the first set of
+  codec settings and file-size results, the round-trip tests and the notes on how
+  3DGS models are stored.
+- **AI use:** Claude, an AI assistant, helped plan the experiments, solve setup
+  problems and interpret the results. It wrote the importance, pruning, fine-tuning,
+  evaluation, FPS, plotting and image-comparison scripts, the adapter that connects
+  the codec to the evaluation script, the CPU requirements file and the baseline
+  notes. It also ran short tests of some scripts, ran the `posclip_shN4` experiment,
+  and made the final figures and image comparisons. It drafted this report and the
+  README, including the visual assessment in Section 5.4, and used web searches to
+  check the references. This statement covers only the work listed here, not any
+  other AI use in the project.
 
 ## References
 
-**[Check these details and change them to the required citation style.]**
-
-1. B. Kerbl, G. Kopanas, T. Leimkühler, G. Drettakis. *3D Gaussian Splatting for
-   Real-Time Radiance Field Rendering.* ACM Transactions on Graphics, 2023.
-2. S. Kheradmand et al. *3D Gaussian Splatting as Markov Chain Monte Carlo.*
-   NeurIPS, 2024.
-3. V. Ye et al. *gsplat: An Open-Source Library for Gaussian Splatting.*
-   Journal of Machine Learning Research, 2025.
-4. Z. Fan et al. *LightGaussian: Unbounded 3D Gaussian Compression with 15x Reduction
-   and 200+ FPS.* NeurIPS, 2024.
-5. S. Niedermayr, J. Stumpfegger, R. Westermann. *Compressed 3D Gaussian Splatting for
-   Accelerated Novel View Synthesis.* CVPR, 2024.
-6. J. C. Lee et al. *Compact 3D Gaussian Representation for Radiance Field.*
-   CVPR, 2024.
-7. J. T. Barron et al. *Mip-NeRF 360: Unbounded Anti-Aliased Neural Radiance Fields.*
-   CVPR, 2022.
-8. R. Zhang et al. *The Unreasonable Effectiveness of Deep Features as a Perceptual
-   Metric.* CVPR, 2018.
+1. B. Kerbl, G. Kopanas, T. Leimkühler, G. Drettakis. 3D Gaussian Splatting for
+   Real-Time Radiance Field Rendering. *ACM Transactions on Graphics*, 42(4), 2023.
+2. S. Kheradmand, D. Rebain, G. Sharma, W. Sun, Y.-C. Tseng, H. Isack, A. Kar,
+   A. Tagliasacchi, K. M. Yi. 3D Gaussian Splatting as Markov Chain Monte Carlo.
+   *Advances in Neural Information Processing Systems (NeurIPS)* 37, 2024.
+3. V. Ye, R. Li, J. Kerr, M. Turkulainen, B. Yi, Z. Pan, O. Seiskari, J. Ye, J. Hu,
+   M. Tancik, A. Kanazawa. gsplat: An Open-Source Library for Gaussian Splatting.
+   *Journal of Machine Learning Research*, 26(34):1-17, 2025.
+4. Z. Fan, K. Wang, K. Wen, Z. Zhu, D. Xu, Z. Wang. LightGaussian: Unbounded 3D
+   Gaussian Compression with 15x Reduction and 200+ FPS. *NeurIPS*, 2024.
+5. S. Niedermayr, J. Stumpfegger, R. Westermann. Compressed 3D Gaussian Splatting for
+   Accelerated Novel View Synthesis. *CVPR*, 2024.
+6. J. C. Lee, D. Rho, X. Sun, J. H. Ko, E. Park. Compact 3D Gaussian Representation
+   for Radiance Field. *CVPR*, 2024.
+7. J. T. Barron, B. Mildenhall, D. Verbin, P. P. Srinivasan, P. Hedman. Mip-NeRF 360:
+   Unbounded Anti-Aliased Neural Radiance Fields. *CVPR*, 2022.
+8. R. Zhang, P. Isola, A. A. Efros, E. Shechtman, O. Wang. The Unreasonable
+   Effectiveness of Deep Features as a Perceptual Metric. *CVPR*, pages 586-595, 2018.
