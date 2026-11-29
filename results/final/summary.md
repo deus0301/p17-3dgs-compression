@@ -54,14 +54,29 @@ Render only, decoding excluded. Every model was run once per round, back to back
 
 | Scene | Model | Median FPS | Min-max | Speed vs original | Rounds |
 |---|---|---:|---:|---:|---:|
-| garden | Original | 127.6 | 126.6-130.8 | 1.00x | 3 |
-| garden | Quantised only (100%) | 129.5 | 125.2-131.0 | 1.01x | 3 |
-| garden | 80% + 4-bit shN | 144.3 | 142.1-148.6 | 1.13x | 3 |
-| garden | 60% + 4-bit shN | 169.2 | 169.0-175.1 | 1.33x | 3 |
-| bicycle | Original | 103.7 | 102.6-105.3 | 1.00x | 3 |
-| bicycle | Quantised only (100%) | 105.8 | 104.3-109.1 | 1.02x | 3 |
-| bicycle | 80% + 4-bit shN | 115.7 | 115.5-118.2 | 1.12x | 3 |
-| bicycle | 60% + 4-bit shN | 137.6 | 137.3-139.2 | 1.33x | 3 |
+| garden | Original | 130.9 | 124.5-131.7 | 1.00x | 3 |
+| garden | Quantised only (100%) | 133.0 | 122.6-133.0 | 1.02x | 3 |
+| garden | 80% + 4-bit shN | 139.7 | 139.5-143.7 | 1.07x | 3 |
+| garden | 60% + 4-bit shN | 172.1 | 161.5-181.4 | 1.31x | 3 |
+| bicycle | Original | 101.5 | 98.9-103.3 | 1.00x | 3 |
+| bicycle | Quantised only (100%) | 108.5 | 103.1-110.1 | 1.07x | 3 |
+| bicycle | 80% + 4-bit shN | 122.0 | 113.5-122.2 | 1.20x | 3 |
+| bicycle | 60% + 4-bit shN | 135.8 | 130.4-139.5 | 1.34x | 3 |
+
+### Repeatability: both benchmark runs
+
+The benchmark was run twice with the same script. Run 2 (`fps_final.csv`) gives the main results and the figure. Before doing it, we decided to use it whatever it showed. Run 1 (`fps_run1_final.csv`) is kept for comparison. Spread is (max - min) / median.
+
+| Scene | Model | Run 1 FPS | Run 2 FPS | Run 1 speed | Run 2 speed | Run 1 spread | Run 2 spread |
+|---|---|---:|---:|---:|---:|---:|---:|
+| garden | Original | 127.6 | 130.9 | 1.00x | 1.00x | 3.3% | 5.5% |
+| garden | Quantised only (100%) | 129.5 | 133.0 | 1.01x | 1.02x | 4.5% | 7.8% |
+| garden | 80% + 4-bit shN | 144.3 | 139.7 | 1.13x | 1.07x | 4.5% | 3.0% |
+| garden | 60% + 4-bit shN | 169.2 | 172.1 | 1.33x | 1.31x | 3.6% | 11.6% |
+| bicycle | Original | 103.7 | 101.5 | 1.00x | 1.00x | 2.6% | 4.3% |
+| bicycle | Quantised only (100%) | 105.8 | 108.5 | 1.02x | 1.07x | 4.5% | 6.5% |
+| bicycle | 80% + 4-bit shN | 115.7 | 122.0 | 1.12x | 1.20x | 2.3% | 7.1% |
+| bicycle | 60% + 4-bit shN | 137.6 | 135.8 | 1.33x | 1.34x | 1.4% | 6.7% |
 
 ## Cost against a fine-tuned, unpruned control
 
