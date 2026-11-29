@@ -1,0 +1,13 @@
+{
+  "lossless_lzma":         {"bits": {"means": 32, "scales": 32, "quats": 32, "opacities": 32, "sh0": 32, "shN": 32}},
+  "lossless_deflate":      {"bits": {"means": 32, "scales": 32, "quats": 32, "opacities": 32, "sh0": 32, "shN": 32}, "compression": "deflate"},
+  "f16_all":               {"bits": {"means": "f16", "scales": "f16", "quats": "f16", "opacities": "f16", "sh0": "f16", "shN": "f16"}},
+  "q8_pos16":              {},
+  "q8_pos16_posclip":      {"clip_pct": {"means": 0.1}, "keep_outliers": ["means"]},
+  "q8_pos16_clip":         {"clip_pct": {"means": 0.1, "sh0": 0.1, "shN": 0.1}, "keep_outliers": ["means"]},
+  "q8_pos16_posclip_sh2":  {"clip_pct": {"means": 0.1}, "keep_outliers": ["means"], "sh_degree": 2},
+  "q8_pos16_posclip_sh1":  {"clip_pct": {"means": 0.1}, "keep_outliers": ["means"], "sh_degree": 1},
+  "q8_pos16_posclip_sh0":  {"clip_pct": {"means": 0.1}, "keep_outliers": ["means"], "sh_degree": 0},
+  "q8_pos16_clip_shN6":    {"clip_pct": {"means": 0.1, "sh0": 0.1, "shN": 0.1}, "keep_outliers": ["means"], "bits": {"shN": 6}},
+  "q8_pos16_clip_shN4":    {"clip_pct": {"means": 0.1, "sh0": 0.1, "shN": 0.1}, "keep_outliers": ["means"], "bits": {"shN": 4}}
+}

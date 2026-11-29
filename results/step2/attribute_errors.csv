@@ -1,0 +1,155 @@
+scene,config,attribute,compressed_bytes,error_metric,error
+garden,lossless_lzma,means,11146974,RMSE of position (scene units),0.0
+garden,lossless_lzma,scales,9974885,RMSE of log-scale,0.0
+garden,lossless_lzma,quats,14366034,mean rotation error (deg),0.0
+garden,lossless_lzma,opacities,3555464,RMSE of opacity (0-1),0.0
+garden,lossless_lzma,sh0,10954271,RMSE of SH coefficient,0.0
+garden,lossless_lzma,shN,165134629,RMSE of SH coefficient (dropped = 0),0.0
+garden,lossless_lzma,header+zip overhead,888,,
+garden,lossless_deflate,means,11271698,RMSE of position (scene units),0.0
+garden,lossless_deflate,scales,10612072,RMSE of log-scale,0.0
+garden,lossless_deflate,quats,14660777,mean rotation error (deg),0.0
+garden,lossless_deflate,opacities,3642814,RMSE of opacity (0-1),0.0
+garden,lossless_deflate,sh0,11107972,RMSE of SH coefficient,0.0
+garden,lossless_deflate,shN,167275490,RMSE of SH coefficient (dropped = 0),0.0
+garden,lossless_deflate,header+zip overhead,866,,
+garden,f16_all,means,5449827,RMSE of position (scene units),0.00018428639850007715
+garden,f16_all,scales,4402314,RMSE of log-scale,0.001648571248820372
+garden,f16_all,quats,6776066,mean rotation error (deg),0.014987794921430018
+garden,f16_all,opacities,1674220,RMSE of opacity (0-1),3.749726184394331e-05
+garden,f16_all,sh0,5280700,RMSE of SH coefficient,0.0002130685840367473
+garden,f16_all,shN,80795301,RMSE of SH coefficient (dropped = 0),1.7884524210801012e-05
+garden,f16_all,header+zip overhead,887,,
+garden,q8_pos16,means,4205105,RMSE of position (scene units),0.0005940934977386206
+garden,q8_pos16,scales,2649081,RMSE of log-scale,0.023521492938471122
+garden,q8_pos16,quats,3907036,mean rotation error (deg),0.3840550389845699
+garden,q8_pos16,opacities,912966,RMSE of opacity (0-1),0.0011275998279398315
+garden,q8_pos16,sh0,2401363,RMSE of SH coefficient,0.013319252674353771
+garden,q8_pos16,shN,33863728,RMSE of SH coefficient (dropped = 0),0.0017290557225896881
+garden,q8_pos16,header+zip overhead,1988,,
+garden,q8_pos16_posclip,means,5968791,RMSE of position (scene units),2.7904275535240558e-05
+garden,q8_pos16_posclip,scales,2649081,RMSE of log-scale,0.023521492938471122
+garden,q8_pos16_posclip,quats,3907036,mean rotation error (deg),0.3840550389845699
+garden,q8_pos16_posclip,opacities,912966,RMSE of opacity (0-1),0.0011275998279398315
+garden,q8_pos16_posclip,sh0,2401363,RMSE of SH coefficient,0.013319252674353771
+garden,q8_pos16_posclip,shN,33863728,RMSE of SH coefficient (dropped = 0),0.0017290557225896881
+garden,q8_pos16_posclip,header+zip overhead,2247,,
+garden,q8_pos16_clip,means,5968791,RMSE of position (scene units),2.7904275535240558e-05
+garden,q8_pos16_clip,scales,2649081,RMSE of log-scale,0.023521492938471122
+garden,q8_pos16_clip,quats,3907036,mean rotation error (deg),0.3840550389845699
+garden,q8_pos16_clip,opacities,912966,RMSE of opacity (0-1),0.0011275998279398315
+garden,q8_pos16_clip,sh0,2747198,RMSE of SH coefficient,0.025421474940082737
+garden,q8_pos16_clip,shN,37977532,RMSE of SH coefficient (dropped = 0),0.0036932710110140405
+garden,q8_pos16_clip,header+zip overhead,2263,,
+garden,q8_pos16_posclip_sh2,means,5968791,RMSE of position (scene units),2.7904275535240558e-05
+garden,q8_pos16_posclip_sh2,scales,2649081,RMSE of log-scale,0.023521492938471122
+garden,q8_pos16_posclip_sh2,quats,3907036,mean rotation error (deg),0.3840550389845699
+garden,q8_pos16_posclip_sh2,opacities,912966,RMSE of opacity (0-1),0.0011275998279398315
+garden,q8_pos16_posclip_sh2,sh0,2401363,RMSE of SH coefficient,0.013319252674353771
+garden,q8_pos16_posclip_sh2,shN,17849738,RMSE of SH coefficient (dropped = 0),0.06293117078778572
+garden,q8_pos16_posclip_sh2,header+zip overhead,1896,,
+garden,q8_pos16_posclip_sh1,means,5968791,RMSE of position (scene units),2.7904275535240558e-05
+garden,q8_pos16_posclip_sh1,scales,2649081,RMSE of log-scale,0.023521492938471122
+garden,q8_pos16_posclip_sh1,quats,3907036,mean rotation error (deg),0.3840550389845699
+garden,q8_pos16_posclip_sh1,opacities,912966,RMSE of opacity (0-1),0.0011275998279398315
+garden,q8_pos16_posclip_sh1,sh0,2401363,RMSE of SH coefficient,0.013319252674353771
+garden,q8_pos16_posclip_sh1,shN,6702307,RMSE of SH coefficient (dropped = 0),0.07959596215673516
+garden,q8_pos16_posclip_sh1,header+zip overhead,1647,,
+garden,q8_pos16_posclip_sh0,means,5968791,RMSE of position (scene units),2.7904275535240558e-05
+garden,q8_pos16_posclip_sh0,scales,2649081,RMSE of log-scale,0.023521492938471122
+garden,q8_pos16_posclip_sh0,quats,3907036,mean rotation error (deg),0.3840550389845699
+garden,q8_pos16_posclip_sh0,opacities,912966,RMSE of opacity (0-1),0.0011275998279398315
+garden,q8_pos16_posclip_sh0,sh0,2401363,RMSE of SH coefficient,0.013319252674353771
+garden,q8_pos16_posclip_sh0,shN,0,RMSE of SH coefficient (dropped = 0),0.08626336028078518
+garden,q8_pos16_posclip_sh0,header+zip overhead,1403,,
+garden,q8_pos16_clip_shN6,means,5968791,RMSE of position (scene units),2.7904275535240558e-05
+garden,q8_pos16_clip_shN6,scales,2649081,RMSE of log-scale,0.023521492938471122
+garden,q8_pos16_clip_shN6,quats,3907036,mean rotation error (deg),0.3840550389845699
+garden,q8_pos16_clip_shN6,opacities,912966,RMSE of opacity (0-1),0.0011275998279398315
+garden,q8_pos16_clip_shN6,sh0,2747198,RMSE of SH coefficient,0.025421474940082737
+garden,q8_pos16_clip_shN6,shN,29677330,RMSE of SH coefficient (dropped = 0),0.004889763261952493
+garden,q8_pos16_clip_shN6,header+zip overhead,2264,,
+garden,q8_pos16_clip_shN4,means,5968791,RMSE of position (scene units),2.7904275535240558e-05
+garden,q8_pos16_clip_shN4,scales,2649081,RMSE of log-scale,0.023521492938471122
+garden,q8_pos16_clip_shN4,quats,3907036,mean rotation error (deg),0.3840550389845699
+garden,q8_pos16_clip_shN4,opacities,912966,RMSE of opacity (0-1),0.0011275998279398315
+garden,q8_pos16_clip_shN4,sh0,2747198,RMSE of SH coefficient,0.025421474940082737
+garden,q8_pos16_clip_shN4,shN,14986441,RMSE of SH coefficient (dropped = 0),0.01439811470504708
+garden,q8_pos16_clip_shN4,header+zip overhead,2264,,
+bicycle,lossless_lzma,means,11215490,RMSE of position (scene units),0.0
+bicycle,lossless_lzma,scales,10031422,RMSE of log-scale,0.0
+bicycle,lossless_lzma,quats,14357152,mean rotation error (deg),0.0
+bicycle,lossless_lzma,opacities,3560765,RMSE of opacity (0-1),0.0
+bicycle,lossless_lzma,sh0,10887063,RMSE of SH coefficient,0.0
+bicycle,lossless_lzma,shN,165191776,RMSE of SH coefficient (dropped = 0),0.0
+bicycle,lossless_lzma,header+zip overhead,888,,
+bicycle,lossless_deflate,means,11295786,RMSE of position (scene units),0.0
+bicycle,lossless_deflate,scales,10627443,RMSE of log-scale,0.0
+bicycle,lossless_deflate,quats,14651659,mean rotation error (deg),0.0
+bicycle,lossless_deflate,opacities,3647975,RMSE of opacity (0-1),0.0
+bicycle,lossless_deflate,sh0,11132887,RMSE of SH coefficient,0.0
+bicycle,lossless_deflate,shN,167538255,RMSE of SH coefficient (dropped = 0),0.0
+bicycle,lossless_deflate,header+zip overhead,866,,
+bicycle,f16_all,means,5498986,RMSE of position (scene units),0.0003835642224115221
+bicycle,f16_all,scales,4465633,RMSE of log-scale,0.0017013203252603352
+bicycle,f16_all,quats,6770537,mean rotation error (deg),0.015003783403260784
+bicycle,f16_all,opacities,1679582,RMSE of opacity (0-1),3.565864488187509e-05
+bicycle,f16_all,sh0,5212047,RMSE of SH coefficient,0.00023563027128453058
+bicycle,f16_all,shN,79598842,RMSE of SH coefficient (dropped = 0),1.8573170078230647e-05
+bicycle,f16_all,header+zip overhead,887,,
+bicycle,q8_pos16,means,3165164,RMSE of position (scene units),0.002765965119060602
+bicycle,q8_pos16,scales,2660265,RMSE of log-scale,0.025298338242155306
+bicycle,q8_pos16,quats,3899212,mean rotation error (deg),0.3843578843146183
+bicycle,q8_pos16,opacities,894293,RMSE of opacity (0-1),0.001123094228910851
+bicycle,q8_pos16,sh0,2198876,RMSE of SH coefficient,0.015294188506629645
+bicycle,q8_pos16,shN,31915592,RMSE of SH coefficient (dropped = 0),0.00170793054184369
+bicycle,q8_pos16,header+zip overhead,1976,,
+bicycle,q8_pos16_posclip,means,5679034,RMSE of position (scene units),0.00010710835899157044
+bicycle,q8_pos16_posclip,scales,2660265,RMSE of log-scale,0.025298338242155306
+bicycle,q8_pos16_posclip,quats,3899212,mean rotation error (deg),0.3843578843146183
+bicycle,q8_pos16_posclip,opacities,894293,RMSE of opacity (0-1),0.001123094228910851
+bicycle,q8_pos16_posclip,sh0,2198876,RMSE of SH coefficient,0.015294188506629645
+bicycle,q8_pos16_posclip,shN,31915592,RMSE of SH coefficient (dropped = 0),0.00170793054184369
+bicycle,q8_pos16_posclip,header+zip overhead,2239,,
+bicycle,q8_pos16_clip,means,5679034,RMSE of position (scene units),0.00010710835899157044
+bicycle,q8_pos16_clip,scales,2660265,RMSE of log-scale,0.025298338242155306
+bicycle,q8_pos16_clip,quats,3899212,mean rotation error (deg),0.3843578843146183
+bicycle,q8_pos16_clip,opacities,894293,RMSE of opacity (0-1),0.001123094228910851
+bicycle,q8_pos16_clip,sh0,2531039,RMSE of SH coefficient,0.03023249870810692
+bicycle,q8_pos16_clip,shN,35712800,RMSE of SH coefficient (dropped = 0),0.003821393191178316
+bicycle,q8_pos16_clip,header+zip overhead,2269,,
+bicycle,q8_pos16_posclip_sh2,means,5679034,RMSE of position (scene units),0.00010710835899157044
+bicycle,q8_pos16_posclip_sh2,scales,2660265,RMSE of log-scale,0.025298338242155306
+bicycle,q8_pos16_posclip_sh2,quats,3899212,mean rotation error (deg),0.3843578843146183
+bicycle,q8_pos16_posclip_sh2,opacities,894293,RMSE of opacity (0-1),0.001123094228910851
+bicycle,q8_pos16_posclip_sh2,sh0,2198876,RMSE of SH coefficient,0.015294188506629645
+bicycle,q8_pos16_posclip_sh2,shN,16536407,RMSE of SH coefficient (dropped = 0),0.06223340625937032
+bicycle,q8_pos16_posclip_sh2,header+zip overhead,1900,,
+bicycle,q8_pos16_posclip_sh1,means,5679034,RMSE of position (scene units),0.00010710835899157044
+bicycle,q8_pos16_posclip_sh1,scales,2660265,RMSE of log-scale,0.025298338242155306
+bicycle,q8_pos16_posclip_sh1,quats,3899212,mean rotation error (deg),0.3843578843146183
+bicycle,q8_pos16_posclip_sh1,opacities,894293,RMSE of opacity (0-1),0.001123094228910851
+bicycle,q8_pos16_posclip_sh1,sh0,2198876,RMSE of SH coefficient,0.015294188506629645
+bicycle,q8_pos16_posclip_sh1,shN,6322719,RMSE of SH coefficient (dropped = 0),0.08025534322200202
+bicycle,q8_pos16_posclip_sh1,header+zip overhead,1653,,
+bicycle,q8_pos16_posclip_sh0,means,5679034,RMSE of position (scene units),0.00010710835899157044
+bicycle,q8_pos16_posclip_sh0,scales,2660265,RMSE of log-scale,0.025298338242155306
+bicycle,q8_pos16_posclip_sh0,quats,3899212,mean rotation error (deg),0.3843578843146183
+bicycle,q8_pos16_posclip_sh0,opacities,894293,RMSE of opacity (0-1),0.001123094228910851
+bicycle,q8_pos16_posclip_sh0,sh0,2198876,RMSE of SH coefficient,0.015294188506629645
+bicycle,q8_pos16_posclip_sh0,shN,0,RMSE of SH coefficient (dropped = 0),0.0895886896907409
+bicycle,q8_pos16_posclip_sh0,header+zip overhead,1409,,
+bicycle,q8_pos16_clip_shN6,means,5679034,RMSE of position (scene units),0.00010710835899157044
+bicycle,q8_pos16_clip_shN6,scales,2660265,RMSE of log-scale,0.025298338242155306
+bicycle,q8_pos16_clip_shN6,quats,3899212,mean rotation error (deg),0.3843578843146183
+bicycle,q8_pos16_clip_shN6,opacities,894293,RMSE of opacity (0-1),0.001123094228910851
+bicycle,q8_pos16_clip_shN6,sh0,2531039,RMSE of SH coefficient,0.03023249870810692
+bicycle,q8_pos16_clip_shN6,shN,26982339,RMSE of SH coefficient (dropped = 0),0.005037351768658331
+bicycle,q8_pos16_clip_shN6,header+zip overhead,2270,,
+bicycle,q8_pos16_clip_shN4,means,5679034,RMSE of position (scene units),0.00010710835899157044
+bicycle,q8_pos16_clip_shN4,scales,2660265,RMSE of log-scale,0.025298338242155306
+bicycle,q8_pos16_clip_shN4,quats,3899212,mean rotation error (deg),0.3843578843146183
+bicycle,q8_pos16_clip_shN4,opacities,894293,RMSE of opacity (0-1),0.001123094228910851
+bicycle,q8_pos16_clip_shN4,sh0,2531039,RMSE of SH coefficient,0.03023249870810692
+bicycle,q8_pos16_clip_shN4,shN,12794858,RMSE of SH coefficient (dropped = 0),0.014767837987859531
+bicycle,q8_pos16_clip_shN4,header+zip overhead,2270,,
