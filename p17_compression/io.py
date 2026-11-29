@@ -13,7 +13,7 @@ import zipfile
 
 import numpy as np
 
-from compression.base import KEYS, GaussianSet, check_gaussians
+from p17_compression.base import KEYS, GaussianSet, check_gaussians
 
 
 def load_checkpoint(path: str) -> GaussianSet:

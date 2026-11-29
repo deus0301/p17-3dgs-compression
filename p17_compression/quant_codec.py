@@ -29,9 +29,9 @@ import copy
 
 import numpy as np
 
-from compression import bitpack, container
-from compression.base import Codec, GaussianSet, KEYS, check_gaussians, sh_degree_of
-from compression.quantise import dequantise, fit_range, quantise
+from p17_compression import bitpack, container
+from p17_compression.base import Codec, GaussianSet, KEYS, check_gaussians, sh_degree_of
+from p17_compression.quantise import dequantise, fit_range, quantise
 
 DEFAULT_PARAMS = {
     "bits": {"means": 16, "scales": 8, "quats": 8, "opacities": 8, "sh0": 8, "shN": 8},

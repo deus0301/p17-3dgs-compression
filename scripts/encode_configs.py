@@ -26,10 +26,10 @@ import time
 
 import numpy as np
 
-from compression import container
-from compression.base import KEYS
-from compression.io import load_checkpoint
-from compression.quant_codec import QuantCodec, full_params
+from p17_compression import container
+from p17_compression.base import KEYS
+from p17_compression.io import load_checkpoint
+from p17_compression.quant_codec import QuantCodec, full_params
 
 BYTES_PER_FLOAT = 4
 

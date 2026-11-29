@@ -18,8 +18,8 @@ import os
 
 import numpy as np
 
-from compression.base import sh_degree_of
-from compression.io import load_checkpoint
+from p17_compression.base import sh_degree_of
+from p17_compression.io import load_checkpoint
 
 BYTES_PER_FLOAT = 4
 
