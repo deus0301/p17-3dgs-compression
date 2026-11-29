@@ -14,7 +14,7 @@ pipeline runs end to end.
 | `scripts/` | Setup and sanity checks |
 | `train.py` | Baseline training (gsplat, MCMC, Gaussian cap) |
 | `evaluate.py` | PSNR / SSIM / LPIPS, MB on disk, Gaussian count, FPS |
-| `compression/` | Compression interface + methods (plug new methods in here) |
+| `p17_compression/` | Compression interface + methods (plug new methods in here) |
 | `sweep.py`, `plot_pareto.py` | Sweep configs and plot the Pareto curve |
 | `results/` | Small committed results (CSV, plots) |
 
