@@ -1,7 +1,7 @@
 # Compression (Kritika's part)
 
 Pruning + quantisation for 3DGS checkpoints, written against the interface in
-`compression/base.py`. Everything here runs on CPU.
+`p17_compression/base.py`. Everything here runs on CPU.
 
 Status: steps 1-2 done (size analysis, file format, quantisation codec, tests).
 Pruning, codebooks and the sweep come next.
@@ -10,12 +10,12 @@ Pruning, codebooks and the sweep come next.
 
 | Path | What it is |
 |---|---|
-| `compression/base.py` | Interface: GaussianSet dict, `Pruner`, `Codec`, `sh_degree_of` |
-| `compression/io.py` | `load_checkpoint()`: gsplat `.pt` -> GaussianSet (works with or without torch) |
-| `compression/quantise.py` | Uniform quantisation primitives |
-| `compression/bitpack.py` | Packs k-bit codes so k bits really cost k bits on disk |
-| `compression/container.py` | The `.p17` file: one zip with a JSON header + compressed blobs |
-| `compression/quant_codec.py` | `QuantCodec`: per-attribute bits, SH degree, range clipping, position outliers |
+| `p17_compression/base.py` | Interface: GaussianSet dict, `Pruner`, `Codec`, `sh_degree_of` |
+| `p17_compression/io.py` | `load_checkpoint()`: gsplat `.pt` -> GaussianSet (works with or without torch) |
+| `p17_compression/quantise.py` | Uniform quantisation primitives |
+| `p17_compression/bitpack.py` | Packs k-bit codes so k bits really cost k bits on disk |
+| `p17_compression/container.py` | The `.p17` file: one zip with a JSON header + compressed blobs |
+| `p17_compression/quant_codec.py` | `QuantCodec`: per-attribute bits, SH degree, range clipping, position outliers |
 | `analysis/size_breakdown.py` | Step 1: bytes per attribute, value statistics, figures |
 | `scripts/encode_configs.py` | Encode checkpoints with a list of settings, record real file sizes |
 | `configs/step2_size_check.json` | The first list of settings |
@@ -80,9 +80,9 @@ subset.
 
 ```python
 import os
-from compression.io import load_checkpoint
-from compression.quant_codec import QuantCodec
-from compression.base import sh_degree_of
+from p17_compression.io import load_checkpoint
+from p17_compression.quant_codec import QuantCodec
+from p17_compression.base import sh_degree_of
 
 g = load_checkpoint("garden/ckpt_29999_rank0.pt")
 codec = QuantCodec()
@@ -91,4 +91,4 @@ size_mb = os.path.getsize(path) / 1e6
 g_hat = codec.decode(path)                  # evaluate THIS, rendered at sh_degree_of(g_hat)
 ```
 
-Parameters are documented at the top of `compression/quant_codec.py`.
+Parameters are documented at the top of `p17_compression/quant_codec.py`.

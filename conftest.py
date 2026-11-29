@@ -1,1 +1,1 @@
-# Makes the repo root importable when running pytest (compression/, analysis/).
+# Makes the repo root importable when running pytest (p17_compression/, analysis/).

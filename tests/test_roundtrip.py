@@ -13,10 +13,10 @@ import shutil
 import numpy as np
 import pytest
 
-from compression import bitpack, container
-from compression.base import check_gaussians, sh_degree_of
-from compression.quant_codec import LOSSLESS_PARAMS, QuantCodec, full_params
-from compression.quantise import dequantise, fit_range, quantise, step_size
+from p17_compression import bitpack, container
+from p17_compression.base import check_gaussians, sh_degree_of
+from p17_compression.quant_codec import LOSSLESS_PARAMS, QuantCodec, full_params
+from p17_compression.quantise import dequantise, fit_range, quantise, step_size
 
 
 def synthetic_gaussians(n=1003, seed=0):
@@ -197,7 +197,7 @@ REAL = {s: os.environ.get(f"P17_CKPT_{s.upper()}") for s in ("garden", "bicycle"
 
 @pytest.mark.parametrize("scene", [s for s, p in REAL.items() if p])
 def test_real_checkpoint_lossless(tmp_path, scene):
-    from compression.io import load_checkpoint
+    from p17_compression.io import load_checkpoint
     g = load_checkpoint(REAL[scene])
     path = QuantCodec().encode(g, str(tmp_path / f"{scene}.p17"), LOSSLESS_PARAMS)
     back = QuantCodec().decode(path)
