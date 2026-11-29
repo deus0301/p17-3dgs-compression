@@ -15,6 +15,9 @@ p.add_argument("--test-every", type=int, default=8)
 p.add_argument("--examples", default="~/p17/src/gsplat/examples")
 a = p.parse_args()
 
+from seeding import set_seed
+
+set_seed()
 sys.path.insert(0, os.path.expanduser(a.examples))
 from datasets.colmap import Parser, Dataset
 from gsplat import rasterization

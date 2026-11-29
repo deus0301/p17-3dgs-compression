@@ -22,6 +22,8 @@ psnr_drop and compression are relative to results/baseline.csv."""
 import argparse, csv, importlib, math, os, sys, time, traceback
 import torch
 
+from scripts.seeding import set_seed
+
 REPO = os.path.dirname(os.path.abspath(__file__))
 FIELDS = ["scene", "name", "psnr", "psnr_drop", "ssim", "lpips_alex", "lpips_vgg",
           "num_gaussians", "size_bytes", "size_mb", "compression", "fps",
@@ -145,6 +147,7 @@ def main():
     p.add_argument("--baseline", default=os.path.join(REPO, "results", "baseline.csv"))
     p.add_argument("--out", default=os.path.join(REPO, "results", "eval.csv"))
     a = p.parse_args()
+    set_seed()
 
     examples = os.path.expanduser(a.examples)
     sys.path[:0] = [examples, REPO]

@@ -22,6 +22,9 @@ p.add_argument("--examples", default="~/p17/src/gsplat/examples")
 p.add_argument("--out", default="results/finetune.csv")
 a = p.parse_args()
 
+from seeding import set_seed
+
+set_seed()
 examples = os.path.expanduser(a.examples)
 sys.path.insert(0, examples)
 from datasets.colmap import Parser, Dataset
@@ -95,7 +98,7 @@ for scene in a.scenes:
     print(f"{scene}: {len(train)} train / {len(test)} test views, unpruned PSNR {baseline:.3f}")
 
     for keep in a.keep:
-        torch.manual_seed(42)
+        set_seed()  # same seed for every model, so each run stands alone
         # Sorted, so the kept Gaussians stay in their original order.
         idx = np.sort(order[:int(round(N * keep))])
         idx_t = torch.from_numpy(idx)
