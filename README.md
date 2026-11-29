@@ -11,15 +11,17 @@ FPS before and after. It was met on both scenes. The original models are 236 MB 
 
 | Scene | Model | Size | Compression | PSNR drop | LPIPS-VGG change | FPS vs original |
 |---|---|---:|---:|---:|---:|---:|
-| garden | **80% + 4-bit shN** | 24.76 MB | **9.53x** | 0.005 dB | +5.8% | 1.13x |
-| garden | 60% + 4-bit shN | 18.42 MB | 12.81x | 0.453 dB | +28.3% | 1.33x |
-| bicycle | **80% + 4-bit shN** | 22.74 MB | **10.38x** | 0.059 dB | +0.8% | 1.12x |
-| bicycle | 60% + 4-bit shN | 16.96 MB | 13.92x | 0.232 dB | +13.0% | 1.33x |
+| garden | **80% + 4-bit shN** | 24.76 MB | **9.53x** | 0.005 dB | +5.8% | 1.07x |
+| garden | 60% + 4-bit shN | 18.42 MB | 12.81x | 0.453 dB | +28.3% | 1.31x |
+| bicycle | **80% + 4-bit shN** | 22.74 MB | **10.38x** | 0.059 dB | +0.8% | 1.20x |
+| bicycle | 60% + 4-bit shN | 16.96 MB | 13.92x | 0.232 dB | +13.0% | 1.34x |
 
 "80%" and "60%" are the share of Gaussians kept. The models are pruned, fine-tuned
 for 5,000 steps, then saved with the `q8_pos16_clip_shN4` setting. LPIPS is a
 perceptual error, so lower is better. 60% meets the PSNR target but visibly loses
-fine detail, so 80% is the recommended model.
+fine detail, so 80% is the recommended model. FPS varies between runs: in an earlier
+run of the same benchmark, 80% was 1.13x (garden) and 1.12x (bicycle) the original's
+speed, and 60% was 1.33x on both. The summary below includes both runs.
 
 ![PSNR against size on disk](results/final/pareto_psnr.png)
 
@@ -196,7 +198,8 @@ python -m scripts.render_compare
 python -m analysis.final_figures
 ```
 
-For final FPS, use `results/fps_final.csv`. The FPS in `eval.csv` and
+For final FPS, use `results/fps_final.csv`. `fps_run1_final.csv` and
+`fps_run1_rounds.csv` are from our first run, kept for comparison. The FPS in `eval.csv` and
 `baseline.csv` comes from single runs at different times, so don't use it to
 compare models.
 

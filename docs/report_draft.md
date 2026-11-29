@@ -12,9 +12,9 @@ fine-tune the rest for a short time, and store them with a different precision f
 each attribute. We decode every compressed model from its file before measuring
 quality, so size and quality always come from the same file. On the Mip-NeRF 360
 garden and bicycle scenes, keeping 80% of the Gaussians makes the models **9.53x and
-10.38x smaller, with PSNR losses of 0.005 and 0.059 dB**. Rendering is 1.13x and
-1.12x as fast. Keeping 60% gives 12.81x and 13.92x compression and is 1.33x as fast
-on both scenes. It still loses less than 1 dB, but LPIPS is 28% and 13% worse, and
+10.38x smaller, with PSNR losses of 0.005 and 0.059 dB**. Rendering is 1.07x and
+1.20x as fast. Keeping 60% gives 12.81x and 13.92x compression and is 1.31x and
+1.34x as fast. It still loses less than 1 dB, but LPIPS is 28% and 13% worse, and
 fine detail is visibly lost. We find that PSNR alone understates the effect of
 pruning, that storing distant positions exactly is essential, and that using fewer
 bits for view-dependent colour works better than removing it when the model isn't
@@ -131,8 +131,11 @@ Compression is relative to the original 236 MB `.ply`.
 **FPS.** Each run does 3 warm-up renders, then renders every test view 10 times, with
 the GPU synchronised before and after timing. We run the models back to back over
 three rounds and change the order each round. Each scene starts with an uncounted
-run. We report the median FPS. Loading and decoding aren't included. We didn't
-record the laptop's power source or power mode during the test.
+run. We report the median FPS. Loading and decoding aren't included. We ran
+the benchmark twice with the same script. Before the second run, we decided to use it
+for the main results, whatever it showed. We also report the first run in Section 5.5.
+For the second run, the laptop was plugged in and used Windows' High Performance power
+plan. We didn't record these settings for the first run.
 
 ## 5. Results
 
@@ -140,14 +143,14 @@ record the laptop's power source or power mode during the test.
 
 | Scene | Model | Size (MB) | Compression | PSNR drop (dB) | SSIM | LPIPS-VGG | FPS | FPS vs original |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
-| garden | Original | 236.00 | 1.00x | 0.003 | 0.8547 | 0.1337 | 127.6 | 1.00x |
-| garden | Quantised only | 31.17 | 7.57x | 0.071 | 0.8521 | 0.1373 | 129.5 | 1.01x |
-| garden | **80% + 4-bit shN** | **24.76** | **9.53x** | **0.005** | 0.8504 | 0.1414 | **144.3** | **1.13x** |
-| garden | 60% + 4-bit shN | 18.42 | 12.81x | 0.453 | 0.8308 | 0.1715 | 169.2 | 1.33x |
-| bicycle | Original | 236.00 | 1.00x | 0.003 | 0.7731 | 0.2167 | 103.7 | 1.00x |
-| bicycle | Quantised only | 28.46 | 8.29x | 0.170 | 0.7669 | 0.2203 | 105.8 | 1.02x |
-| bicycle | **80% + 4-bit shN** | **22.74** | **10.38x** | **0.059** | 0.7682 | 0.2185 | **115.7** | **1.12x** |
-| bicycle | 60% + 4-bit shN | 16.96 | 13.92x | 0.232 | 0.7527 | 0.2449 | 137.6 | 1.33x |
+| garden | Original | 236.00 | 1.00x | 0.003 | 0.8547 | 0.1337 | 130.9 | 1.00x |
+| garden | Quantised only | 31.17 | 7.57x | 0.071 | 0.8521 | 0.1373 | 133.0 | 1.02x |
+| garden | **80% + 4-bit shN** | **24.76** | **9.53x** | **0.005** | 0.8504 | 0.1414 | **139.7** | **1.07x** |
+| garden | 60% + 4-bit shN | 18.42 | 12.81x | 0.453 | 0.8308 | 0.1715 | 172.1 | 1.31x |
+| bicycle | Original | 236.00 | 1.00x | 0.003 | 0.7731 | 0.2167 | 101.5 | 1.00x |
+| bicycle | Quantised only | 28.46 | 8.29x | 0.170 | 0.7669 | 0.2203 | 108.5 | 1.07x |
+| bicycle | **80% + 4-bit shN** | **22.74** | **10.38x** | **0.059** | 0.7682 | 0.2185 | **122.0** | **1.20x** |
+| bicycle | 60% + 4-bit shN | 16.96 | 13.92x | 0.232 | 0.7527 | 0.2449 | 135.8 | 1.34x |
 
 The quantised-only, 80% and 60% models meet the target on both scenes. Quantisation
 is enough on its own; pruning makes the files smaller still and speeds up rendering.
@@ -283,14 +286,39 @@ Neither model loses more than 1 dB on any test view.
 
 ![Rendering speed](../results/final/fps.png)
 
-*Figure 5. Median FPS over three rounds. Black lines show the lowest and highest FPS.*
+*Figure 5. Median FPS over three rounds in the second run. Black lines show the lowest
+and highest FPS.*
 
-Pruning makes rendering faster: 1.13x (garden) and 1.12x (bicycle) at 80%, and 1.33x
-on both scenes at 60%. These models' FPS ranges don't overlap with the original's.
-Quantisation alone makes no clear difference: FPS is 1.01x and 1.02x the original's,
-and the ranges overlap. This makes sense, because the model is converted back to full
-precision before rendering. For each model, the gap between its fastest and slowest
-rounds is at most 4.5% of its median FPS.
+Both runs used the same models and script. Spread is the gap between the fastest and
+slowest rounds, as a share of the median FPS:
+
+| Scene | Model | Run 1 speed | Run 2 speed (main) | Run 1 spread | Run 2 spread |
+|---|---|---:|---:|---:|---:|
+| garden | Original | 1.00x | 1.00x | 3.3% | 5.5% |
+| garden | Quantised only | 1.01x | 1.02x | 4.5% | 7.8% |
+| garden | 80% + 4-bit shN | 1.13x | 1.07x | 4.5% | 3.0% |
+| garden | 60% + 4-bit shN | 1.33x | 1.31x | 3.6% | 11.6% |
+| bicycle | Original | 1.00x | 1.00x | 2.6% | 4.3% |
+| bicycle | Quantised only | 1.02x | 1.07x | 4.5% | 6.5% |
+| bicycle | 80% + 4-bit shN | 1.12x | 1.20x | 2.3% | 7.1% |
+| bicycle | 60% + 4-bit shN | 1.33x | 1.34x | 1.4% | 6.7% |
+
+**Pruning made rendering faster in both runs.** In each run, every 80% and 60% model
+was faster in all three rounds than the original was in any round. At 60%, the
+speedup was similar in both runs (1.31x to 1.34x). At 80%, it varied more (1.07x to
+1.20x), so we can say it was faster, but **can't give a precise speedup or say which
+scene benefits more**.
+
+**We can't claim that quantisation alone changes rendering speed.** Its median was
+1.01x to 1.07x the original's, but their FPS ranges overlap on both scenes in both
+runs. The largest difference was on bicycle in the second run, where the ranges
+overlap by only 0.2 FPS. We wouldn't expect a speedup from quantisation alone, because
+the model is converted back to full precision and has the same number of Gaussians.
+
+The second run was noisier: its largest spread was 11.6%, compared with 4.5% in the
+first. We kept it as the main result, as decided beforehand, rather than choosing
+between the runs after seeing them. We don't know what caused the extra variation, and
+we can't rule out different power settings in the first run.
 
 ## 6. Limitations
 
@@ -309,7 +337,9 @@ rounds is at most 4.5% of its median FPS.
   quantisation error.
 - **We didn't compare our results directly with published methods**, or try codebooks
   or quantisation-aware training.
-- **FPS was only measured on one laptop, and we didn't record its power settings.**
+- **FPS was only measured on one laptop, and we didn't record the power settings for
+  the first run.** This makes the two runs harder to compare. FPS varied between them: at 80%, the speedup was 1.13x then 1.07x on garden, and 1.12x
+  then 1.20x on bicycle. Three rounds per run are too few for precise estimates.
   FPS can change with heat and power settings. Running the models back to back in a
   changing order reduces this effect on the comparison, but doesn't remove it.
   It covers rendering only, and we didn't measure peak GPU memory use.
@@ -318,8 +348,9 @@ rounds is at most 4.5% of its median FPS.
 
 A simple pruning and quantisation pipeline met the target on both scenes. The
 recommended 80% models are 9.53x and 10.38x smaller, lose no more than 0.06 dB PSNR
-compared with the original, and render 12-13% faster. At 60%, they're up to 13.92x
-smaller and 33% faster, but lose fine detail that average PSNR doesn't fully show.
+compared with the original, and rendered 7-20% faster across two benchmark runs. The
+60% models are up to 13.92x smaller and rendered 31-34% faster, but lose fine detail
+that average PSNR doesn't fully show.
 
 Three design choices mattered most: storing position outliers exactly, using fewer
 bits for view-dependent colour instead of removing SH degrees, and fine-tuning after
