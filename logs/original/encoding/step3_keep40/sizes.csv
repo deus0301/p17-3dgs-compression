@@ -1,0 +1,3 @@
+scene,config,codec,n_gaussians,file_bytes,size_mb,ratio,bits_per_gaussian,encode_s,decode_s,params
+garden,q8_pos16_clip_shN4,quant,400000,12147142,12.147,7.77,242.9,7.7,0.8,"{""bits"": {""means"": 16, ""opacities"": 8, ""quats"": 8, ""scales"": 8, ""sh0"": 8, ""shN"": 4}, ""clip_pct"": {""means"": 0.1, ""sh0"": 0.1, ""shN"": 0.1}, ""compression"": ""lzma"", ""keep_outliers"": [""means""], ""sh_degree"": 3}"
+bicycle,q8_pos16_clip_shN4,quant,400000,11207227,11.207,8.42,224.1,8.2,0.7,"{""bits"": {""means"": 16, ""opacities"": 8, ""quats"": 8, ""scales"": 8, ""sh0"": 8, ""shN"": 4}, ""clip_pct"": {""means"": 0.1, ""sh0"": 0.1, ""shN"": 0.1}, ""compression"": ""lzma"", ""keep_outliers"": [""means""], ""sh_degree"": 3}"

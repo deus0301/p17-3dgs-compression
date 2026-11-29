@@ -20,3 +20,6 @@ Thumbs.db
 
 # Compressed scenes (large)
 *.p17
+
+# Local tools
+.claude/

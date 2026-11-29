@@ -2,8 +2,8 @@
 
 Fast tests use small synthetic Gaussian sets. Tests on the real checkpoints run
 only when the paths are given, e.g. in PowerShell:
-    $env:P17_CKPT_GARDEN = "C:\\Users\\LENOVO\\p17\\outputs\\garden\\ckpt_29999_rank0.pt"
-    $env:P17_CKPT_BICYCLE = "C:\\Users\\LENOVO\\p17\\outputs\\bicycle\\ckpt_29999_rank0.pt"
+    $env:P17_CKPT_GARDEN = "$env:USERPROFILE/p17/outputs/garden/ckpt_29999_rank0.pt"
+    $env:P17_CKPT_BICYCLE = "$env:USERPROFILE/p17/outputs/bicycle/ckpt_29999_rank0.pt"
     python -m pytest tests -v
 """
 

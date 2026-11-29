@@ -1,3 +1,5 @@
 * text=auto eol=lf
 *.png binary
 *.pdf binary
+# Keep logs exactly as they were saved, including progress-bar characters
+logs/** -text

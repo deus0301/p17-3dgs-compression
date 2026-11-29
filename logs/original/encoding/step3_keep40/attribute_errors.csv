@@ -1,0 +1,15 @@
+scene,config,attribute,compressed_bytes,error_metric,error
+garden,q8_pos16_clip_shN4,means,2369216,RMSE of position (scene units),2.8673632934581304e-05
+garden,q8_pos16_clip_shN4,scales,1051447,RMSE of log-scale,0.023519673885654655
+garden,q8_pos16_clip_shN4,quats,1563458,mean rotation error (deg),0.3840948489725182
+garden,q8_pos16_clip_shN4,opacities,392707,RMSE of opacity (0-1),0.0011157250605987182
+garden,q8_pos16_clip_shN4,sh0,1107199,RMSE of SH coefficient,0.025178995768098646
+garden,q8_pos16_clip_shN4,shN,5660847,RMSE of SH coefficient (dropped = 0),0.013685306914459933
+garden,q8_pos16_clip_shN4,header+zip overhead,2268,,
+bicycle,q8_pos16_clip_shN4,means,2283201,RMSE of position (scene units),0.00010786478576143493
+bicycle,q8_pos16_clip_shN4,scales,1076625,RMSE of log-scale,0.02517775398157179
+bicycle,q8_pos16_clip_shN4,quats,1562395,mean rotation error (deg),0.3841431288300293
+bicycle,q8_pos16_clip_shN4,opacities,386732,RMSE of opacity (0-1),0.0011089522230238362
+bicycle,q8_pos16_clip_shN4,sh0,995545,RMSE of SH coefficient,0.032361418915846235
+bicycle,q8_pos16_clip_shN4,shN,4900467,RMSE of SH coefficient (dropped = 0),0.01508789843016852
+bicycle,q8_pos16_clip_shN4,header+zip overhead,2262,,

@@ -15,6 +15,9 @@ p.add_argument("--baseline", default="results/baseline.csv")
 p.add_argument("--out", default="results/prune_only.csv")
 a = p.parse_args()
 
+from seeding import set_seed
+
+set_seed()
 examples = os.path.expanduser(a.examples)
 sys.path.insert(0, examples)
 from datasets.colmap import Parser, Dataset

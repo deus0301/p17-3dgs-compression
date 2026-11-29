@@ -1,0 +1,10 @@
+# Python 3.14, CUDA 13.2. "bash env/setup_env.sh" builds the full environment, and
+# the README lists the extra packages gsplat's trainer needs.
+# gsplat 1.6.0 isn't listed here because it's compiled from source (commit 512d366)
+# against the PyTorch version below. env/lock.txt has every exact version we used.
+# No GPU? Use env/requirements-cpu.txt. It covers the codec, not training or evaluation.
+--extra-index-url https://download.pytorch.org/whl/cu132
+torch==2.15.0+cu132
+torchvision==0.29.1+cu132
+-r env/requirements.txt
+pytest==9.2.0
